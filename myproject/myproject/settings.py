@@ -75,11 +75,13 @@ WSGI_APPLICATION = 'myproject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+import dj_database_url
+import os
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default='sqlite:///db.sqlite3'
+    )
 }
 
 
@@ -131,3 +133,5 @@ RAZORPAY_SECRET=config("RAZORPAY_SECRET")
 DJANGO_SUPERUSER_USERNAME = config("DJANGO_SUPERUSER_USERNAME")
 DJANGO_SUPERUSER_EMAIL = config("DJANGO_SUPERUSER_EMAIL")
 DJANGO_SUPERUSER_PASSWORD = config("DJANGO_SUPERUSER_PASSWORD")
+
+
