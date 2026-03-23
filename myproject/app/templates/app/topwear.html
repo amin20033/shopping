@@ -1,0 +1,34 @@
+{% extends 'app/base.html' %} {% load static %} {% block title %}Buy Now
+{%endblock title %} {% block main-content %}
+<div class="container my-5">
+  <div class="row">
+    <div class="col-sm-3">
+      <ul class="list-group">
+        <a href="{% url 'topwear'%}"><li class="list-group-item">All Topwear</li></a>
+        <a href="{%url 'topwearstr' 'lee'%}"><li class="list-group-item">Lee</li></a>
+        <a href="{%url 'topwearstr' 'hilfiger'%}"><li class="list-group-item">Hilfiger</li></a>
+        
+        <a href="{%url 'topwearstr' 'below'%}"><li class="list-group-item">Below 400</li>
+        <a href="{%url 'topwearstr' 'above'%}"><li class="list-group-item">Above 400</li></a>
+      </ul>
+    </div>
+    <div class="col-sm-8 offset-sm-1">
+      {% for topwear in topwear %}
+      <a href="{% url 'product-detail' topwear.id %}" class="btn">
+        <div class="item">
+          <img
+            src="{{topwear.product_image.url}}"
+            alt=""
+            height="250px"
+            width="250px"
+          /><br /><span class="fw-bold">{{topwear.title}}</span><br /><span
+            class="fs-5"
+            >{{topwear.discounted_price}}</span
+          >
+        </div></a
+      >
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock main-content %}

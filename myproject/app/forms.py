@@ -1,0 +1,23 @@
+from django import forms
+from app.models import Customer
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model=Customer
+        fields=["name","location","city","zipcode","state"]
+        widgets={
+            "name":forms.TextInput(attrs={
+                "class":"form-control"
+            }),
+            "location":forms.TextInput(attrs={
+                "class":"form-control"
+            }),
+            "city":forms.TextInput(attrs={
+                "class":"form-control"
+            }),
+            "zipcode":forms.NumberInput(attrs={
+                "class":"form-control"
+            }),
+            "state":forms.Select(attrs={
+                "class":"form-control"
+            })
+        }

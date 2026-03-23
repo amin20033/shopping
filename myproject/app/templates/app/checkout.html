@@ -1,0 +1,119 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Checkout{% endblock title %}
+{% block main-content %}
+<div class="container">
+ <div class="row mt-5">
+  <div class="col-sm-6">
+    <h4>Order Summary</h4>
+    <hr>
+    {% for cart in carts %}
+      <div class="card mb-2">
+  <div class="card-body">
+    <div class="row align-items-center">
+
+      <!-- Left Content -->
+      <div class="col-8">
+        <h5>Product: {{ cart.product.title }}</h5>
+        <p>Quantity: {{ cart.quantity }}</p>
+        <p class="fw-bold">Price: {{ cart.product.discounted_price }}</p>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-4 text-end">
+        <img src="{{ cart.product.product_image.url }}"
+             alt=""
+             class="img-fluid"
+             style="max-height:150px;">
+      </div>
+
+    </div>
+  </div>
+</div>
+    {% endfor %}
+    <div class="alert alert-primary text-center mt-2 mb-2">
+    Total Price = {{amount_rupees}} + 70 = {{total}}
+    </div>
+    </div> 
+  <div class="col-sm-4 offset-sm-1">
+    <h4>Select Shipping Address</h4>
+    <hr>
+    <form action="/orders/" method="POST">
+      {% csrf_token %}
+      {% for customer in customer  %}
+      <div class="card">
+        
+        <div class="card-body">
+          
+        <h5>{{customer.name}}</h5>
+        <p>{{customer.state}} : {{customer.location}}, {{customer.city}} - {{customer.zipcode}}</p>
+        </div>
+      </div>
+        <div class="form-check mt-2 mb-5">
+          <label class="form-check-label fw-bold" for="address">
+            Address: {{forloop.counter}} </label>
+          <input class="form-check-input" type="radio" value="{{customer.id}}" id="address" name="address" required>
+          
+        </div>
+        {% endfor %}
+
+        <button id="pay-btn" class="btn btn-primary">Pay Now</button>
+        
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock main-content %}
+{% block payment %}
+        
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+
+var options = {
+    "key": "{{ key }}",
+    "amount": "{{ amount }}",
+    "currency": "INR",
+    "order_id": "{{ order_id }}",
+
+    "handler": function (response){
+
+        // ✅ GET SELECTED ADDRESS
+        var address = document.querySelector('input[name="address"]:checked');
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/verify/";
+
+        var fields = {
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature,
+            address: address.value   
+        };
+        for(var key in fields){
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = key;
+            input.value = fields[key];
+            form.appendChild(input);
+        }
+        document.body.appendChild(form);
+        form.submit();
+    }
+};
+var rzp = new Razorpay(options);
+document.getElementById("pay-btn").onclick = function(e){
+    var address = document.querySelector('input[name="address"]:checked');
+    if (!address){
+        alert("Please select address first!");
+        e.preventDefault();
+        return;
+    }
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+{% endblock payment %}
+        

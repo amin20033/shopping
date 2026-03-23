@@ -1,0 +1,7 @@
+{% extends 'app/base.html' %} {% load static %} {% block title %}Cart
+{% endblock title %} {% block main-content %}
+<div class="container text-center">
+    <h1 class="mt-5 mb-5">Your Cart is empty!!</h1>
+    <img src="{% static "app/images/emptycart.png"%}" alt="" height="300px">
+</div>
+{% endblock %}

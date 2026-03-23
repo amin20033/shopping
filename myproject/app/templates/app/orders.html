@@ -1,0 +1,121 @@
+{% extends 'app/base.html' %} {% load static %} {% block title %}Orders
+{% endblock title %} {% block main-content %}
+<div class="container my-5">
+  <div class="row">
+    <h3>Welcome {{request.user}}</h3>
+    <div class="col-sm-2 border-end">
+      <ul class="list-unstyled">
+        <li class="d-grid">
+          <a href="{% url 'orders' %}" class="btn btn-primary">Orders</a>
+        </li>
+      </ul>
+    </div>
+    {% if empty != 1 %}
+    <div class="col-sm-9 offset-sm-1">
+      {% for order in orders %}
+      <div class="row mb-3 mt-3 justify-content-center">
+  <div class="col-lg-9 col-md-10">
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <!-- Content Row -->
+        <div class="row align-items-center">
+          <!-- Left Content -->
+          <div class="col-8">
+            <h6 class="text-muted mb-1">Order {{ forloop.counter }}</h6>
+            <h5 class="fw-bold">{{ order.product.title }}</h5>
+            <p class="fw-bold text-success mb-0">
+              ₹ {{ order.product.discounted_price }}
+            </p>
+          </div>
+
+          <!-- Right Image -->
+          <div class="col-4 text-end">
+            <img
+              src="{{ order.product.product_image.url }}"
+              alt="{{ order.product.title }}"
+              class="img-fluid rounded"
+              style="max-height: 150px"
+            />
+          </div>
+        </div>
+
+        <!-- Progress Bar (NEW ROW) -->
+        <!-- Progress + Status -->
+<div class="row mt-3">
+  <div class="col-12">
+
+    <!-- Status Text -->
+    <div class="d-flex justify-content-between mb-1">
+      <small class="fw-bold text-muted">
+        Status: {{ order.status }}
+      </small>
+
+      <small class="text-muted">
+        {% if order.status == 'Accepted' %}20%
+        {% elif order.status == 'Packed' %}50%
+        {% elif order.status == 'On the Way' %}80%
+        {% elif order.status == 'Delivered' %}100%
+        {% endif %}
+      </small>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress" style="height: 8px;">
+      <div
+        class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+        style="
+          width:
+          {% if order.status == 'Accepted' %}20%
+          {% elif order.status == 'Packed' %}50%
+          {% elif order.status == 'On the Way' %}80%
+          {% elif order.status == 'Delivered' %}100%
+          {% endif %}
+        ">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+      </div>
+    </div>
+
+  </div>
+</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="row justify-content-center ">
+  <div class="col-md-6 text-center">
+
+    <div class="card shadow-sm p-4">
+      <img
+        src="{% static 'app/images/noorders.png' %}"
+        alt="No Orders"
+        class="img-fluid mb-3"
+        style="max-height: 250px;"
+      >
+
+      <h5 class="fw-bold">No orders yet</h5>
+      <p class="text-muted">
+        Looks like you haven’t placed any orders.
+        Start shopping to see your orders here.
+      </p>
+
+      <a href="{% url 'home' %}" class="btn btn-primary px-4">
+        Start Shopping
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+  {% endif %}
+  {% endblock main-content %}
+
