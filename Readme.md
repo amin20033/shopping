@@ -1,78 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Django E-commerce Project</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 40px;
-            line-height: 1.6;
-            background-color: #f9f9f9;
-        }
-        h1, h2 {
-            color: #333;
-        }
-        .container {
-            background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-        }
-        code {
-            background: #eee;
-            padding: 5px;
-            border-radius: 5px;
-        }
-        ul {
-            margin-left: 20px;
-        }
-        .section {
-            margin-bottom: 25px;
-        }
-    </style>
-</head>
-<body>
+# 🛒 Django E-commerce Website
 
-<div class="container">
+A fully functional **E-commerce web application** built using **Django**. This project includes product listing, cart management, user authentication, order placement, and Razorpay payment integration.
 
-    <h1>🛒 Django E-commerce Website</h1>
+---
 
-    <p>
-        A fully functional <strong>E-commerce web application</strong> built using <strong>Django</strong>.
-        This project includes product listing, cart management, user authentication,
-        order placement, and Razorpay payment integration.
-    </p>
+## 🔗 GitHub Repository
 
-    <div class="section">
-        <h2>🚀 Features</h2>
-        <ul>
-            <li>User Authentication (Login, Register, Logout, Password Reset, Password Change)</li>
-            <li>Product Listing (Mobile, Laptop, Top Wear, Bottom Wear)</li>
-            <li>Add to Cart / Remove / Update Quantity</li>
-            <li>Order Placement System</li>
-            <li>Razorpay Payment Integration</li>
-            <li>User Address Management</li>
-            <li>Order History Tracking</li>
-            <li>Empty Cart Handling</li>
-            <li>Dynamic Pricing Calculation</li>
-        </ul>
-    </div>
+👉 https://github.com/amin20033/shopping.git
 
-    <div class="section">
-        <h2>🧑‍💻 Tech Stack</h2>
-        <ul>
-            <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
-            <li><strong>Backend:</strong> Python, Django</li>
-            <li><strong>Database:</strong> SQLite3</li>
-            <li><strong>Payment Gateway:</strong> Razorpay</li>
-        </ul>
-    </div>
+---
 
-    <div class="section">
-        <h2>📂 Project Structure</h2>
-        <pre>
+## 🚀 Features
+
+- 🔐 User Authentication (Login, Register, Logout)
+- 🛍️ Product Listing (Mobile, Laptop, Top Wear, Bottom Wear)
+- 🛒 Add to Cart / Remove / Update Quantity
+- 📦 Order Placement System
+- 💳 Razorpay Payment Integration
+- 📍 User Address Management
+- 📄 Order History Tracking
+- ❌ Empty Cart Handling
+- 📊 Dynamic Pricing Calculation
+
+---
+
+## 🧑‍💻 Tech Stack
+
+- **Frontend:** HTML, CSS, JavaScript  
+- **Backend:** Python, Django  
+- **Database:** SQLite3 (default Django DB)  
+- **Payment Gateway:** Razorpay  
+
+---
+
+## 📂 Project Structure
+
+```
 ecommerce-project/
 │── app/
 │   ├── models.py
@@ -84,78 +47,114 @@ ecommerce-project/
 │── manage.py
 │── db.sqlite3
 │── requirements.txt
-        </pre>
-    </div>
+```
 
-    <div class="section">
-        <h2>🧱 Database Models</h2>
-        <ul>
-            <li><strong>Customer:</strong> Stores user address details</li>
-            <li><strong>Product:</strong> Contains product details like price, category, image</li>
-            <li><strong>Cart:</strong> Stores user cart items with quantity</li>
-            <li><strong>Payment:</strong> Handles Razorpay transactions</li>
-            <li><strong>OrderPlaced:</strong> Stores completed orders</li>
-        </ul>
-    </div>
+---
 
-    <div class="section">
-        <h2>⚙️ Installation & Setup</h2>
+## 🧱 Database Models
 
-        <h3>1. Clone Repository</h3>
-        <code>git clone https://github.com/amin20033/shopping.git</code>
+### 👤 Customer
+- Stores user address details  
+- Linked with Django User model  
 
-        <h3>2. Create Virtual Environment</h3>
-        <code>python -m venv venv</code>
+### 📦 Product
+- Title, pricing, description, brand, category, image  
 
-        <h3>3. Install Dependencies</h3>
-        <code>pip install -r requirements.txt</code>
+### 🛒 Cart
+- Stores user cart items with quantity  
 
-        <h3>4. Run Migrations</h3>
-        <code>python manage.py makemigrations</code><br>
-        <code>python manage.py migrate</code>
+### 💳 Payment
+- Razorpay order & payment details  
+- Tracks payment status  
 
-        <h3>5. Create Superuser</h3>
-        <code>python manage.py createsuperuser</code>
+### 📦 OrderPlaced
+- Stores completed orders  
+- Tracks status (Accepted, Packed, Delivered, etc.)
 
-        <h3>6. Run Server</h3>
-        <code>python manage.py runserver</code>
-    </div>
+---
 
-    <div class="section">
-        <h2>💳 Payment Flow</h2>
-        <ol>
-            <li>User clicks checkout</li>
-            <li>Razorpay order is created</li>
-            <li>Payment is completed</li>
-            <li>Backend verifies payment</li>
-            <li>Order is placed and cart is cleared</li>
-        </ol>
-    </div>
+## ⚙️ Installation & Setup
 
-    <div class="section">
-        <h2>🔄 Key Functionalities</h2>
-        <ul>
-            <li>Cart management (Add, Remove, Update)</li>
-            <li>Dynamic price calculation with shipping</li>
-            <li>Secure payment verification</li>
-            <li>Order tracking system</li>
-        </ul>
-    </div>
+### 1️⃣ Clone the Repository
 
-    <div class="section">
-        <h2>🙌 Author</h2>
-        <p><strong>Sk Aminur Rahman</strong></p>
-    </div>
+```bash
+git clone https://github.com/amin20033/shopping.git
+cd shopping
+```
 
-    <div class="section">
-        <h2>⭐ Conclusion</h2>
-        <p>
-            This project demonstrates Django fundamentals, CRUD operations,
-            payment gateway integration, and a real-world E-commerce workflow.
-        </p>
-    </div>
+---
 
-</div>
+### 2️⃣ Create Virtual Environment
 
-</body>
-</html>
+```bash
+python -m venv venv
+venv\Scripts\activate   # Windows
+```
+
+---
+
+### 3️⃣ Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+### 4️⃣ Run Migrations
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+---
+
+### 5️⃣ Create Superuser
+
+```bash
+python manage.py createsuperuser
+```
+
+---
+
+### 6️⃣ Run Server
+
+```bash
+python manage.py runserver
+```
+
+---
+
+## 💳 Payment Flow
+
+1. User clicks checkout  
+2. Razorpay order is created  
+3. Payment is completed  
+4. Backend verifies payment  
+5. Order is placed and cart is cleared  
+
+---
+
+## 🔄 Key Functionalities
+
+- Cart management (Add, Remove, Update)  
+- Dynamic price calculation with shipping  
+- Secure payment verification  
+- Order tracking system  
+
+---
+
+## 🙌 Author
+
+**Sk Aminur Rahman**
+
+---
+
+## ⭐ Conclusion
+
+This project demonstrates:
+- Django fundamentals  
+- CRUD operations  
+- Payment gateway integration  
+- Real-world E-commerce workflow  
