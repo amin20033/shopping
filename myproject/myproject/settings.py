@@ -37,7 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'app'
+    'app',
+    'cloudinary',
+    'cloudinary_storage',
 ]
 
 MIDDLEWARE = [
@@ -104,8 +106,6 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 import os
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
 # Internationalization
@@ -134,4 +134,5 @@ DJANGO_SUPERUSER_USERNAME = config("DJANGO_SUPERUSER_USERNAME")
 DJANGO_SUPERUSER_EMAIL = config("DJANGO_SUPERUSER_EMAIL")
 DJANGO_SUPERUSER_PASSWORD = config("DJANGO_SUPERUSER_PASSWORD")
 
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
