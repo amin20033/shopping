@@ -135,4 +135,12 @@ DJANGO_SUPERUSER_EMAIL = config("DJANGO_SUPERUSER_EMAIL")
 DJANGO_SUPERUSER_PASSWORD = config("DJANGO_SUPERUSER_PASSWORD")
 
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+from decouple import config
 
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': 'dmjbdqsci' ,
+    'API_KEY': "149153118969835",
+    'API_SECRET': 'ApvmepCKnHR5coTqHQvWw3uZoDQ'
+}
+
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
